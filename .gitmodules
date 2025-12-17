@@ -1,0 +1,9 @@
+[submodule "Components/Drivers/STM32CubeF4"]
+	path = Components/Drivers/STM32CubeF4
+	url = https://github.com/STMicroelectronics/STM32CubeF4.git
+[submodule "Components/Middlewares/FreeRTOS-Kernel"]
+	path = Components/Middlewares/FreeRTOS-Kernel
+	url = https://github.com/FreeRTOS/FreeRTOS-Kernel.git
+[submodule "Components/UnitTests/Unity"]
+	path = Components/UnitTests/Unity
+	url = https://github.com/ThrowTheSwitch/Unity.git

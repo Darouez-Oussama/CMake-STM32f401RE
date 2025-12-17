@@ -1,31 +1,20 @@
+# Location: stm32-workspace/CMakeLists.txt
+
 cmake_minimum_required(VERSION 3.15)
-project(MySTM32F401Project C ASM)
+project(CMake-STM32f401RE C ASM)
 
-set(EXECUTABLE ${PROJECT_NAME}.elf)
-set(CPU_FLAGS -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard)
-set(LINKER_SCRIPT "../linker.ld")
+# This command tells CMake to go into the 'Components' directory
+# and process its CMakeLists.txt file. This is crucial because
+# it defines the shared libraries (like stm32_hal) BEFORE any
+# project tries to use them.
+add_subdirectory(Components)
 
-include_directories(
-    Drivers/CMSIS/Include
-    Drivers/CMSIS/Device/ST/STM32F4xx/cmsis-device-f4/Include
-    Drivers/STM32F4xx_HAL_Driver/stm32f4xx-hal-driver/Inc
-)
 
-file(GLOB HAL_SOURCES Drivers/STM32F4xx_HAL_Driver/stm32f4xx-hal-driver/Src/*.c)
-set(SOURCES
-    src/main.c
-    src/startup.c  
-    Drivers/CMSIS/Device/ST/STM32F4xx/cmsis-device-f4/Source/Templates/system_stm32f4xx.c
-    ${HAL_SOURCES}  
-)
+# Now that the libraries are defined, we tell CMake to go into the
+# 'Projects/Blinky' directory and process its CMakeLists.txt file,
+# which defines our executable application.
+add_subdirectory(Projects/Blinky)
 
-add_executable(${EXECUTABLE} ${SOURCES})
-target_compile_definitions(${EXECUTABLE} PRIVATE STM32F401xE)  
-target_compile_options(${EXECUTABLE} PRIVATE ${CPU_FLAGS} -Wall -O0 -g)
-target_link_options(${EXECUTABLE} PRIVATE -T ${LINKER_SCRIPT} ${CPU_FLAGS} -Wl,--gc-sections -Wl,-Map=${PROJECT_NAME}.map)
-
-# Post-build step to generate .bin file
-add_custom_command(TARGET ${EXECUTABLE} POST_BUILD
-    COMMAND ${CMAKE_OBJCOPY} -O binary ${EXECUTABLE} ${PROJECT_NAME}.bin
-    COMMENT "Generating binary file: ${PROJECT_NAME}.bin"
-)
+# When you add your next projects, you will add them here:
+# add_subdirectory(Projects/UnitTest_MyLogic)
+# add_subdirectory(Projects/Blinky_FreeRTOS)
